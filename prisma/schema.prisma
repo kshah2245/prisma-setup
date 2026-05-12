@@ -12,3 +12,14 @@ datasource db {
   provider = "postgresql"
   url = env("DATABASE_URL")
 }
+
+//Define The User Model with 2 properties
+
+model User {
+  id Int @id @default(autoincrement())
+  firstName String?
+  lastName String ?
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+}
